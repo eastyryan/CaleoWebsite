@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Caleo Construction design tokens.
+
+   The brand is three colours and nothing else: the teal and the cool grey
+   pulled straight off the logo, sitting on the black field the lockup is
+   drawn against. The site grades those into a "concrete paper" canvas so the
+   project photography — bright, white-walled, glass-heavy interiors — carries
+   the page, and reserves the black field for the two structural bands that
+   need to land like the logo does.
+--------------------------------------------------------------------------- */
+:root {
+  /* Sampled from the logo artwork: teal #02a7a0, cool grey #6d6e71. */
+  --cl-paper: #f6f6f4;
+  --cl-ink: #16191a;
+  --cl-ink-soft: rgb(22 25 26 / 0.62);
+  --cl-accent: #02a7a0;
+  --cl-accent-ink: #ffffff;
+  --cl-tint: #e7efee;
+  --cl-line: rgb(22 25 26 / 0.16);
+  --cl-deep: #0d1112;
+  --cl-steel: #6d6e71;
+}
+
+@theme inline {
+  --color-paper: var(--cl-paper);
+  --color-ink: var(--cl-ink);
+  --color-ink-soft: var(--cl-ink-soft);
+  --color-accent: var(--cl-accent);
+  --color-accent-ink: var(--cl-accent-ink);
+  --color-tint: var(--cl-tint);
+  --color-line: var(--cl-line);
+  --color-deep: var(--cl-deep);
+  --color-steel: var(--cl-steel);
+}
+
+@theme {
+  --font-display: "Outfit Variable", "Outfit", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+}
+
+html {
+  background: var(--color-paper);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-tint);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Lenis smooth-scroll host */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Bespoke CTA chrome. One garment per intent, no shared button class.
+--------------------------------------------------------------------------- */
+
+/* Drawing underline: the landing's rationed garment. */
+.cta-underline {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.cta-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.18em;
+  height: 3px;
+  width: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta-underline:hover::after,
+.cta-underline:focus-visible::after,
+.cta-underline.is-drawn::after {
+  transform: scaleX(1);
+}
+
+/* Corner-bracket viewfinder: brackets close in on hover. Reads as a framing
+   square, which is the right tool metaphor for a builder. */
+.cta-brackets {
+  position: relative;
+  display: inline-block;
+  padding: 0.55em 1.1em;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.cta-brackets::before,
+.cta-brackets::after {
+  content: "";
+  position: absolute;
+  width: 0.7em;
+  height: 0.7em;
+  border-color: var(--color-accent);
+  border-style: solid;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta-brackets::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+.cta-brackets::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+.cta-brackets:hover::before,
+.cta-brackets:focus-visible::before {
+  transform: translate(0.25em, 0.25em);
+}
+.cta-brackets:hover::after,
+.cta-brackets:focus-visible::after {
+  transform: translate(-0.25em, -0.25em);
+}
+
+/* Press imprint for solid chips. */
+.press-imprint {
+  transition: transform 0.12s ease;
+}
+.press-imprint:active {
+  transform: scale(0.98);
+}
+
+/* ---------------------------------------------------------------------------
+   Motion
+--------------------------------------------------------------------------- */
+@keyframes cl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.cl-fade-up {
+  animation: cl-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
