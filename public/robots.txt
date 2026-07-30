@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://caleowebsite.vercel.app/sitemap.xml
+Sitemap: https://caleo-website-ecru.vercel.app/sitemap.xml
