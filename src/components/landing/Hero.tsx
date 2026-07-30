@@ -1,15 +1,9 @@
 import { useEffect, useRef } from "react"
-import { Link } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { COMPANY } from "../../lib/data"
 
 gsap.registerPlugin(ScrollTrigger)
-
-const LINES = [
-  ["A", "reputation"],
-  ["is", "built."],
-]
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
@@ -19,28 +13,45 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Ken Burns settle on load.
-        gsap.fromTo(img.current, { scale: 1.1 }, { scale: 1, duration: 2.4, ease: "power2.out" })
-        // Headline words rise out of their clip wrappers.
-        gsap.fromTo(
-          ".hero-word",
-          { yPercent: 115 },
-          { yPercent: 0, duration: 1.05, ease: "power4.out", stagger: 0.09, delay: 0.25 },
-        )
-        gsap.fromTo(
-          ".hero-sub",
-          { opacity: 0, y: 22 },
-          { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.12, delay: 0.85 },
-        )
-        // Parallax out.
+        const tl = gsap.timeline()
+        // Long, slow Ken Burns. The scrim panel opens from its centre line and
+        // the headline settles its tracking in rather than sliding — the
+        // restrained move for this grade.
+        tl.fromTo(img.current, { scale: 1.12 }, { scale: 1, duration: 3.2, ease: "power2.out" }, 0)
+          .fromTo(
+            ".hero-panel",
+            { scaleX: 0.82, opacity: 0 },
+            { scaleX: 1, opacity: 1, duration: 1.5, ease: "power3.out" },
+            0.35,
+          )
+          .fromTo(
+            ".hero-title",
+            { letterSpacing: "0.34em", opacity: 0 },
+            { letterSpacing: "0.09em", opacity: 1, duration: 1.6, ease: "power3.out" },
+            0.6,
+          )
+          .fromTo(
+            ".hero-rule",
+            { scaleX: 0 },
+            { scaleX: 1, duration: 1.2, ease: "power3.inOut" },
+            1.1,
+          )
+          .fromTo(
+            ".hero-sub",
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 1.1, ease: "power3.out", stagger: 0.14 },
+            1.2,
+          )
+
+        // Parallax out: the plate drifts slower than the copy.
         gsap.to(img.current, {
-          yPercent: 14,
+          yPercent: 10,
           ease: "none",
           scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
         })
-        gsap.to(".hero-copy", {
-          yPercent: -18,
-          opacity: 0.25,
+        gsap.to(".hero-stack", {
+          yPercent: -12,
+          opacity: 0,
           ease: "none",
           scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
         })
@@ -58,51 +69,40 @@ export default function Hero() {
         fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover will-change-transform"
       />
-      {/* Two scrims: the vertical one carries the copy block at the bottom (it
-          lands on a bright plaster wall on narrow viewports), the horizontal
-          one keeps the left column readable once the layout goes wide. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-deep/92 via-deep/50 to-deep/35" />
-      <div className="absolute inset-0 bg-gradient-to-r from-deep/55 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-deep/25" />
 
-      <div className="hero-copy absolute inset-x-0 bottom-0 z-10 p-6 pb-24 sm:p-12 sm:pb-20">
-        <p className="hero-sub font-mono text-[10px] tracking-[0.16em] text-white/70 uppercase sm:text-[11px] sm:tracking-[0.22em]">
-          {COMPANY.region} · est. {COMPANY.founded}
-        </p>
-        <h1
-          aria-label={COMPANY.tagline}
-          className="mt-5 max-w-5xl font-display text-[clamp(3.2rem,10vw,8.5rem)] leading-[0.95] font-extrabold tracking-tight text-white"
-        >
-          {LINES.map((line, li) => (
-            <span key={li} className="block" aria-hidden="true">
-              {line.map((word) => (
-                <span
-                  key={word}
-                  className="mr-[0.22em] inline-block overflow-hidden pb-[0.08em] align-bottom last:mr-0"
-                >
-                  <span className="hero-word inline-block will-change-transform">{word}</span>
-                </span>
-              ))}
-            </span>
-          ))}
-        </h1>
-        <p className="hero-sub mt-6 max-w-lg text-lg leading-relaxed text-white/85 sm:text-xl">
-          Custom homes, additions, and renovations across the Nicola Valley and the Okanagan —
-          owner-run, and answering to one standard on every job.
-        </p>
-        <div className="hero-sub mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Link to="/contact" className="cta-underline text-xl text-white sm:text-2xl" style={{ color: "white" }}>
-            Start a project
-          </Link>
-          <Link to="/projects" className="cta-brackets text-base text-white sm:text-lg" style={{ color: "white" }}>
-            See the work
-          </Link>
+      <div className="hero-stack absolute inset-0 flex flex-col items-center justify-center px-6">
+        <div className="hero-panel w-full max-w-3xl bg-deep/58 px-6 py-14 text-center backdrop-blur-[3px] sm:px-16 sm:py-20">
+          <h1 className="hero-title font-display text-[clamp(1.6rem,4.6vw,3.1rem)] leading-[1.15] font-light tracking-[0.09em] text-white uppercase">
+            A Reputation Is Built
+          </h1>
+          <span
+            aria-hidden="true"
+            className="hero-rule mx-auto mt-8 block h-px w-20 origin-center bg-accent"
+          />
+          <p className="hero-sub mx-auto mt-8 max-w-lg text-[15px] leading-[1.7] font-light tracking-[0.02em] text-white/85">
+            Custom homes, additions, and renovations through {COMPANY.region}. Owner-run since{" "}
+            {COMPANY.founded}.
+          </p>
         </div>
       </div>
 
-      <div className="hero-sub absolute bottom-5 left-1/2 z-10 -translate-x-1/2 text-center">
-        <span className="font-mono text-[11px] tracking-[0.2em] text-white/70 uppercase">scroll</span>
-        <span className="mx-auto mt-2 block h-8 w-px animate-pulse bg-white/60" />
-      </div>
+      <a
+        href="#intro"
+        className="hero-sub absolute bottom-9 left-1/2 z-10 -translate-x-1/2 text-center text-white/75 transition-colors hover:text-white"
+      >
+        <span className="label text-[11px] tracking-[0.16em]">Scroll</span>
+        <svg
+          viewBox="0 0 24 14"
+          className="cl-nudge mx-auto mt-3 h-3 w-6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          aria-hidden="true"
+        >
+          <path d="M1 1l11 11L23 1" />
+        </svg>
+      </a>
     </section>
   )
 }

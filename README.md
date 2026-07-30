@@ -12,7 +12,7 @@ through the Nicola Valley and the Okanagan, British Columbia. Owner-run since 20
 | Build | Vite 6 + React 19 + TypeScript |
 | Styling | Tailwind CSS v4 (`@theme inline` tokens in `src/styles.css`) |
 | Motion | GSAP + ScrollTrigger, Lenis smooth scroll |
-| Type | Outfit Variable (display) · IBM Plex Mono (technical) |
+| Type | Jost Variable (display) · Inter Variable (body) |
 | Hosting | Vercel — SPA rewrites and asset caching in `vercel.json` |
 
 ```bash
@@ -24,28 +24,41 @@ npm run preview
 
 ## Design system
 
-The palette is three colours sampled straight off the logo artwork — teal `#02a7a0`,
-cool grey `#6d6e71`, and the near-black field the lockup is drawn against. Those grade
-into a "concrete paper" canvas so the project photography carries the page, with the
-black field reserved for the two structural bands (the build scene and the standard band)
-that need to land the way the logo does.
+> **This branch (`harper-style`) is an alternate direction**, modelled on the
+> institutional register of large general-contractor sites such as
+> harperconstruction.com. `main` carries the editorial direction. Same content,
+> same assets, same routes — a different grade.
 
-Tokens live as CSS custom properties in `src/styles.css` and are exposed to Tailwind
-through `@theme inline`:
+Where `main` uses heavy tracking-tight display type and rounded photo cards,
+this branch is deliberately restrained:
+
+| | `main` | `harper-style` |
+| --- | --- | --- |
+| Display | Outfit extrabold, tracking-tight, to 8.5rem | Jost **light**, tracking-**wide**, **uppercase**, to ~3rem |
+| Copy | Left, editorial | Centred 37.5rem measure, light 300, `#555` |
+| Photography | Rounded cards with rings | **Full-bleed, zero-gutter** mosaics |
+| Accent | Teal on filled surfaces | Teal rationed to link rules and hairlines |
+| Motion | Pinned scrubs, Ken Burns | Slow reveals, letterspacing settles, drift |
+
+The brand teal `#02a7a0` and cool grey `#6d6e71` still come straight off the
+logo artwork — this direction just spends them more sparingly.
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `paper` | `#f6f6f4` | page canvas |
-| `ink` / `ink-soft` | `#16191a` / 62% | body copy |
-| `accent` | `#02a7a0` | brand teal — CTAs, rules, active state |
-| `tint` | `#e7efee` | card fields, the closing band |
-| `line` | ink @ 16% | hairlines |
-| `deep` | `#0d1112` | the black brand field |
-| `steel` | `#6d6e71` | brand grey |
+| `paper` | `#ffffff` | page canvas |
+| `shell` | `#f7f7f7` | footer, aside panels |
+| `ink` | `#111111` | headings |
+| `body` | `#555555` | body copy |
+| `accent` | `#02a7a0` | link rules, eyebrows, hairline accents |
+| `line` | ink @ 14% | hairlines |
+| `deep` | `#050708` | credential band, lightbox |
 
-CTAs are bespoke per intent rather than a shared button class — `.cta-underline`
-(the rationed primary), `.cta-brackets` (a framing-square viewfinder), `.press-imprint`
-(solid chips). All motion is gated behind `prefers-reduced-motion`.
+Type is three decisions: `.h-display` (light uppercase, wide tracking),
+`.body-lg` (light, generous leading), and `.label` (small tracked caps). Chrome
+is two garments: `.link-rule` (underlined inline link) and `.btn-block` (solid
+square-cornered button). Motion helpers live in `src/lib/motion.ts` — a
+`useReveal` hook for `[data-reveal]` children and `useParallax` for slow drift.
+All motion is gated behind `prefers-reduced-motion`.
 
 ## Structure
 
@@ -53,19 +66,21 @@ CTAs are bespoke per intent rather than a shared button class — `.cta-underlin
 src/
   routes/          Landing · Projects · ServicesPage · About · Contact
   components/
-    SiteHeader     pill nav + full-screen mobile sheet
-    Footer         dark band with the full lockup
-    landing/       Hero · Statement · Services · Marquee
-                   BuildScene · WorkGrid · StandardBand · FinalCTA
+    SiteHeader     transparent-over-hero nav that solidifies on scroll
+    PageHead       shared inner-page masthead
+    Footer         centred light band with the full lockup
+    landing/       Hero · Intro · Mosaic · Services
+                   Credentials · ProjectsIntro · ContactCTA
   lib/
     data.ts        all site copy and business facts
     forms.ts       enquiry delivery
     useSmoothScroll.ts
 ```
 
-`BuildScene` is the signature piece: a pinned, scroll-scrubbed sequence that crossfades
-through the four stages of a build (ground → frame → systems → finish). Visitors who
-prefer reduced motion get the same four stages as a plain stacked layout.
+`Mosaic` is the signature piece: an edge-to-edge grid where one tall plate sets the row
+height and a stacked column fills it exactly, so the tiles butt together with no gutter
+and bleed to the viewport edge. Each plate drifts slowly inside its frame as the section
+passes, and captions ride in on hover.
 
 ## Content
 

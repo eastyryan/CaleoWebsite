@@ -3,14 +3,21 @@ import { Link } from "react-router-dom"
 import { COMPANY } from "../lib/data"
 
 const NAV = [
-  { to: "/projects", label: "Work", key: "projects" },
-  { to: "/services", label: "Services", key: "services" },
+  { to: "/", label: "Home", key: "home" },
   { to: "/about", label: "About", key: "about" },
+  { to: "/services", label: "Services", key: "services" },
+  { to: "/projects", label: "Projects", key: "projects" },
   { to: "/contact", label: "Contact", key: "contact" },
 ] as const
 
-export type NavKey = (typeof NAV)[number]["key"] | "home"
+export type NavKey = (typeof NAV)[number]["key"]
 
+/**
+ * Logo left, tracked uppercase nav right. Over the hero it sits transparent on
+ * the photograph; on inner pages it becomes a solid white bar. It also flips
+ * to solid once the hero has scrolled past, so the nav never sits on a busy
+ * part of the image.
+ */
 export default function SiteHeader({
   current,
   overlay = false,
@@ -19,8 +26,16 @@ export default function SiteHeader({
   overlay?: boolean
 }) {
   const [open, setOpen] = useState(false)
+  const [solid, setSolid] = useState(!overlay)
 
-  // The sheet is a fixed overlay, so the page behind it must not scroll.
+  useEffect(() => {
+    if (!overlay) return
+    const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.82)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [overlay])
+
   useEffect(() => {
     if (!open) return
     const prev = document.body.style.overflow
@@ -30,77 +45,99 @@ export default function SiteHeader({
     }
   }, [open])
 
+  const onDark = overlay && !solid
+
   return (
     <>
       <header
-        className={`${
-          overlay ? "absolute" : "fixed"
-        } pointer-events-none inset-x-0 top-0 z-40 flex items-start justify-between gap-3 p-4 sm:p-6`}
+        className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,padding] duration-500 ${
+          onDark
+            ? "bg-transparent py-7"
+            : "bg-paper py-4 shadow-[0_1px_0_0_rgb(17_17_17/0.09)]"
+        }`}
       >
-        <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-paper/90 py-2 pr-3 pl-3 shadow-[0_10px_40px_-18px_rgb(22_25_26/0.45)] ring-1 ring-line backdrop-blur-md sm:pr-4">
-          <Link to="/" className="flex items-center gap-2.5" aria-label={`${COMPANY.name} home`}>
-            <img src="/assets/logo-mark.png" alt="" className="h-6 w-auto" />
-            <span className="font-display text-[15px] font-bold tracking-[0.14em] uppercase">
+        <div className="mx-auto flex max-w-[92rem] items-center justify-between px-6 sm:px-10">
+          <Link to="/" className="flex items-center gap-3" aria-label={`${COMPANY.name} home`}>
+            <img
+              src="/assets/logo-mark.png"
+              alt=""
+              className={`w-auto transition-all duration-500 ${onDark ? "h-9" : "h-7"}`}
+            />
+            <span
+              className={`font-display text-[15px] font-light tracking-[0.24em] uppercase transition-colors duration-500 ${
+                onDark ? "text-white" : "text-ink"
+              }`}
+            >
               Caleo
             </span>
           </Link>
-          <span className="mx-2 hidden h-5 w-px bg-line sm:block" />
-          <nav className="hidden items-center gap-4 font-mono text-[13px] sm:flex">
+
+          <nav className="hidden items-center gap-8 lg:flex">
             {NAV.map((item) => (
               <Link
                 key={item.key}
                 to={item.to}
-                className={
-                  item.key === current
-                    ? "text-accent"
-                    : "text-ink-soft transition-colors hover:text-ink"
-                }
+                className={`nav-item relative ${
+                  onDark
+                    ? item.key === current
+                      ? "text-white"
+                      : "text-white/65 hover:text-white"
+                    : item.key === current
+                      ? "text-ink"
+                      : "text-body hover:text-ink"
+                }`}
               >
                 {item.label}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -bottom-1.5 left-0 h-px w-full origin-left bg-accent transition-transform duration-400 ${
+                    item.key === current ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
               </Link>
             ))}
+            <a
+              href={COMPANY.phoneHref}
+              className={`nav-item ${onDark ? "text-white/65 hover:text-white" : "text-body hover:text-ink"}`}
+            >
+              {COMPANY.phone}
+            </a>
           </nav>
+
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
-            className="ml-1 flex h-8 w-8 items-center justify-center sm:hidden"
+            className="flex h-9 w-9 flex-col items-end justify-center gap-[6px] lg:hidden"
           >
-            <span aria-hidden="true" className="flex flex-col gap-[5px]">
-              <span className="block h-[2px] w-5 bg-ink" />
-              <span className="block h-[2px] w-5 bg-ink" />
-            </span>
+            <span
+              aria-hidden="true"
+              className={`block h-px w-7 transition-colors duration-500 ${onDark ? "bg-white" : "bg-ink"}`}
+            />
+            <span
+              aria-hidden="true"
+              className={`block h-px w-5 transition-colors duration-500 ${onDark ? "bg-white" : "bg-ink"}`}
+            />
           </button>
         </div>
-
-        <a
-          href={COMPANY.phoneHref}
-          className="pointer-events-auto hidden rounded-full bg-paper/90 px-4 py-2.5 font-mono text-[13px] text-ink-soft ring-1 ring-line backdrop-blur-md transition-colors hover:text-accent md:block"
-        >
-          {COMPANY.phone}
-        </a>
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-deep px-6 py-5 text-white sm:hidden">
+        <div className="fixed inset-0 z-50 flex flex-col bg-deep px-6 py-6 text-white lg:hidden">
           <div className="flex items-center justify-between">
-            <img src="/assets/logo-mark.png" alt="" className="h-7 w-auto" />
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              className="font-mono text-[13px] text-white/70"
-            >
-              close
+            <img src="/assets/logo-mark.png" alt="" className="h-8 w-auto" />
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="label text-white/60">
+              Close
             </button>
           </div>
-          <nav className="mt-14 flex flex-col gap-1">
-            {[{ to: "/", label: "Home", key: "home" as const }, ...NAV].map((item) => (
+          <nav className="mt-16 flex flex-col">
+            {NAV.map((item, i) => (
               <Link
                 key={item.key}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className={`border-b border-white/10 py-5 text-3xl font-extrabold tracking-tight ${
+                style={{ animationDelay: `${i * 60}ms` }}
+                className={`cl-rise h-display border-b border-white/12 py-6 ${
                   item.key === current ? "text-accent" : "text-white"
                 }`}
               >
@@ -108,7 +145,7 @@ export default function SiteHeader({
               </Link>
             ))}
           </nav>
-          <div className="mt-12 font-mono text-[13px] text-white/60">
+          <div className="mt-auto pt-10 text-[13px] tracking-[0.04em] text-white/55">
             <a href={COMPANY.phoneHref} className="block py-1">
               {COMPANY.phone}
             </a>
