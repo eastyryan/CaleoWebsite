@@ -12,10 +12,9 @@ const NAV = [
 export type NavKey = (typeof NAV)[number]["key"]
 
 /**
- * Logo left, tracked uppercase nav right. Over the hero it sits transparent on
- * the photograph; on inner pages it becomes a solid white bar. It also flips
- * to solid once the hero has scrolled past, so the nav never sits on a busy
- * part of the image.
+ * House mark + CALEO wordmark on the left; tracked uppercase nav on the right.
+ * Over the hero it sits transparent on the photograph; on inner pages it becomes
+ * a solid white bar. It also flips to solid once the hero has scrolled past.
  */
 export default function SiteHeader({
   current,
@@ -45,6 +44,7 @@ export default function SiteHeader({
   }, [open])
 
   const onDark = overlay && !solid
+  const wordmark = onDark ? "/assets/logo-wordmark-light.png" : "/assets/logo-wordmark.png"
 
   return (
     <>
@@ -56,19 +56,21 @@ export default function SiteHeader({
         }`}
       >
         <div className="mx-auto flex max-w-[92rem] items-center justify-between px-6 sm:px-10">
-          <Link to="/" className="flex items-center gap-3" aria-label={`${COMPANY.name} home`}>
+          <Link
+            to="/"
+            className="flex shrink-0 items-center gap-2.5 sm:gap-3"
+            aria-label={`${COMPANY.name} home`}
+          >
             <img
               src="/assets/logo-mark.png"
               alt=""
               className={`w-auto transition-all duration-500 ${onDark ? "h-9" : "h-7"}`}
             />
-            <span
-              className={`font-display text-[15px] font-light tracking-[0.24em] uppercase transition-colors duration-500 ${
-                onDark ? "text-white" : "text-ink"
-              }`}
-            >
-              Caleo
-            </span>
+            <img
+              src={wordmark}
+              alt="CALEO"
+              className={`w-auto transition-all duration-500 ${onDark ? "h-5" : "h-4"}`}
+            />
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex">
@@ -118,7 +120,10 @@ export default function SiteHeader({
       {open && (
         <div className="fixed inset-0 z-50 flex flex-col bg-deep px-6 py-6 text-white lg:hidden">
           <div className="flex items-center justify-between">
-            <img src="/assets/logo-mark.png" alt="" className="h-8 w-auto" />
+            <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5" aria-label="Home">
+              <img src="/assets/logo-mark.png" alt="" className="h-8 w-auto" />
+              <img src="/assets/logo-wordmark-light.png" alt="CALEO" className="h-4 w-auto" />
+            </Link>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="label text-white/60">
               Close
             </button>

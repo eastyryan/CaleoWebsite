@@ -90,19 +90,6 @@ export default function Projects() {
                 loading={i < 3 ? "eager" : "lazy"}
                 className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
               />
-              <div className="absolute inset-0 flex items-end bg-gradient-to-t from-deep/85 via-deep/15 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                <div className="translate-y-3 p-7 transition-transform duration-500 group-hover:translate-y-0">
-                  <p className="label text-[11px] text-accent">
-                    {p.kind} · {p.place}
-                  </p>
-                  <p className="font-display mt-2 text-lg font-light tracking-[0.06em] text-white uppercase">
-                    {p.title}
-                  </p>
-                  <p className="mt-2 max-w-sm text-[13px] leading-[1.6] font-light text-white/75">
-                    {p.note}
-                  </p>
-                </div>
-              </div>
             </button>
           ))}
         </div>
@@ -144,28 +131,15 @@ export default function Projects() {
             />
           </div>
           <div
-            className="flex flex-wrap items-end justify-between gap-6 px-6 py-7 sm:px-12"
+            className="flex flex-wrap items-center justify-end gap-3 px-6 py-7 sm:px-12"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="max-w-xl">
-              <p className="label text-accent">
-                {active.kind} · {active.place}
-              </p>
-              <h2 className="font-display mt-3 text-xl font-light tracking-[0.06em] text-white uppercase sm:text-2xl">
-                {active.title}
-              </h2>
-              <p className="mt-3 text-[15px] leading-[1.65] font-light text-white/70">
-                {active.note}
-              </p>
-            </div>
-            <div className="flex gap-3">
-              <button type="button" onClick={() => step(-1)} className="btn-block btn-block-invert">
-                Prev
-              </button>
-              <button type="button" onClick={() => step(1)} className="btn-block btn-block-invert">
-                Next
-              </button>
-            </div>
+            <button type="button" onClick={() => step(-1)} className="btn-block btn-block-invert">
+              Prev
+            </button>
+            <button type="button" onClick={() => step(1)} className="btn-block btn-block-invert">
+              Next
+            </button>
           </div>
         </div>
       )}
