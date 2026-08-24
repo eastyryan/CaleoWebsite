@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom"
-import { COMPANY } from "../../lib/data"
 import { useReveal } from "../../lib/motion"
 
 export default function ContactCTA() {
@@ -9,19 +8,17 @@ export default function ContactCTA() {
     <section ref={root} className="bg-paper px-6 pb-28 sm:pb-36">
       <div className="measure border-t border-line pt-20">
         <h2 data-reveal className="h-display h-display-lg">
-          Contact us
+          Tell us about your upcoming project
         </h2>
         <p data-reveal className="body-lg mt-7">
-          We would love to discuss your upcoming project. Tell us the site, the scope, and roughly
-          when you want to be in — and if it is not a job for us, we will say so.
+          Whether you’re planning a custom home, renovation, addition or commercial project, we’d
+          be happy to hear what you have in mind and discuss how we can turn your ideas into
+          reality.
         </p>
-        <div data-reveal className="mt-10 flex flex-wrap items-center gap-x-9 gap-y-4">
+        <div data-reveal className="mt-10">
           <Link to="/contact" className="btn-block">
             Get in touch
           </Link>
-          <a href={COMPANY.phoneHref} className="link-rule text-[15px]">
-            {COMPANY.phone}
-          </a>
         </div>
       </div>
     </section>

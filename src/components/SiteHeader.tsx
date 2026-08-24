@@ -5,7 +5,6 @@ import { COMPANY } from "../lib/data"
 const NAV = [
   { to: "/", label: "Home", key: "home" },
   { to: "/about", label: "About", key: "about" },
-  { to: "/services", label: "Services", key: "services" },
   { to: "/projects", label: "Projects", key: "projects" },
   { to: "/contact", label: "Contact", key: "contact" },
 ] as const
@@ -96,12 +95,6 @@ export default function SiteHeader({
                 />
               </Link>
             ))}
-            <a
-              href={COMPANY.phoneHref}
-              className={`nav-item ${onDark ? "text-white/65 hover:text-white" : "text-body hover:text-ink"}`}
-            >
-              {COMPANY.phone}
-            </a>
           </nav>
 
           <button
@@ -146,12 +139,10 @@ export default function SiteHeader({
             ))}
           </nav>
           <div className="mt-auto pt-10 text-[13px] tracking-[0.04em] text-white/55">
-            <a href={COMPANY.phoneHref} className="block py-1">
-              {COMPANY.phone}
-            </a>
             <a href={`mailto:${COMPANY.email}`} className="block py-1 break-all">
               {COMPANY.email}
             </a>
+            <p className="py-1">{COMPANY.base}</p>
           </div>
         </div>
       )}

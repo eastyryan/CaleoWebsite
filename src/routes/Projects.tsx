@@ -68,9 +68,9 @@ export default function Projects() {
       <main className="bg-paper pt-32 pb-24 sm:pt-40">
         <div className="px-6">
           <PageHead
-            eyebrow="Our work"
-            title="Houses we have stood up"
-            lead="Lakeshore custom homes through the Okanagan and valley builds closer to home — from the foundation pour through to the last piece of trim."
+            eyebrow="Projects"
+            title="Our work"
+            lead="Built with care. Backed by our reputation."
           />
         </div>
 

@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom"
 import { SERVICES } from "../../lib/data"
 import { useReveal } from "../../lib/motion"
 
@@ -12,17 +11,17 @@ export default function Services() {
           What we do
         </p>
         <h2 data-reveal className="h-display h-display-lg mt-6">
-          A breadth of services, on one standard
+          A range of services, one standard
         </h2>
         <p data-reveal className="body-lg mt-8">
-          From the first survey stake to the deficiency walk, the same crew and the same point of
-          contact carry the job. Trades, permits, inspections, and the schedule they all hang off
-          are coordinated by the people who are on the site anyway.
+          From the first survey stake to the final deficiency walk-through, your project is managed
+          with consistency from start to finish. You’ll have a clear point of contact throughout,
+          while trades, permits, inspections, scheduling, and site coordination are handled by the
+          people who know the project firsthand.
         </p>
-        <p data-reveal className="mt-9">
-          <Link to="/services" className="link-rule text-[15px]">
-            Learn more
-          </Link>
+        <p data-reveal className="body-lg mt-5">
+          The result is a more organized build, fewer moving parts for you to manage, and the same
+          standard of quality carried through every stage of the work.
         </p>
       </div>
 

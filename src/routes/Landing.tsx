@@ -5,7 +5,6 @@ import Hero from "../components/landing/Hero"
 import Intro from "../components/landing/Intro"
 import Mosaic from "../components/landing/Mosaic"
 import Services from "../components/landing/Services"
-import Credentials from "../components/landing/Credentials"
 import ProjectsIntro from "../components/landing/ProjectsIntro"
 import ContactCTA from "../components/landing/ContactCTA"
 import { useSmoothScroll } from "../lib/useSmoothScroll"
@@ -26,7 +25,6 @@ export default function Landing() {
         <Intro />
         <Mosaic big="exterior-firepit" top="glass-gable" bottom="hearth-lake" />
         <Services />
-        <Credentials />
         <ProjectsIntro />
         <Mosaic big="great-room" top="cedar-soffit" bottom="stair-shiplap" flip />
         <ContactCTA />

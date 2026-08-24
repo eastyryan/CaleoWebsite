@@ -54,8 +54,8 @@ export default function Contact() {
       <main className="bg-paper px-6 pt-32 pb-24 sm:pt-40">
         <PageHead
           eyebrow="Contact"
-          title="Tell us about the build"
-          lead="The site, the scope, and roughly when you want to be in. That is enough to start a real conversation — and if it is not a job for us, we will say so."
+          title="Tell us about your upcoming project"
+          lead="Whether you’re planning a custom home, renovation, addition or commercial project, we’d be happy to hear what you have in mind and discuss how we can turn your ideas into reality."
         />
 
         <div className="mx-auto mt-20 grid max-w-[72rem] gap-16 lg:grid-cols-[1.5fr_1fr]">
@@ -193,19 +193,6 @@ export default function Contact() {
             <p className="label text-accent">Reach us direct</p>
             <dl className="mt-7 border-t border-line">
               <div className="border-b border-line py-5">
-                <dt className="label text-body/60">Phone</dt>
-                <dd className="mt-2 text-[15px] font-light tracking-[0.02em]">
-                  <a href={COMPANY.phoneHref} className="text-ink transition-colors hover:text-accent">
-                    {COMPANY.phone}
-                  </a>
-                </dd>
-                <dd className="mt-1 text-[15px] font-light tracking-[0.02em]">
-                  <a href={COMPANY.phoneAltHref} className="text-ink transition-colors hover:text-accent">
-                    {COMPANY.phoneAlt}
-                  </a>
-                </dd>
-              </div>
-              <div className="border-b border-line py-5">
                 <dt className="label text-body/60">Email</dt>
                 <dd className="mt-2 text-[15px] font-light break-all">
                   <a
@@ -218,11 +205,7 @@ export default function Contact() {
               </div>
               <div className="border-b border-line py-5">
                 <dt className="label text-body/60">Based</dt>
-                <dd className="mt-2 text-[15px] font-light text-ink">{COMPANY.base}</dd>
-              </div>
-              <div className="border-b border-line py-5">
-                <dt className="label text-body/60">Service area</dt>
-                <dd className="mt-2 text-[15px] font-light text-ink">{COMPANY.region}</dd>
+                <dd className="mt-2 text-[15px] font-light text-ink">{COMPANY.baseShort}</dd>
               </div>
             </dl>
             <a

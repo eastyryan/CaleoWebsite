@@ -5,15 +5,13 @@ import PageHead from "../components/PageHead"
 import ContactCTA from "../components/landing/ContactCTA"
 import { useSmoothScroll } from "../lib/useSmoothScroll"
 import { useReveal } from "../lib/motion"
-import { COMPANY, yearsBuilding } from "../lib/data"
+import { COMPANY } from "../lib/data"
 
 const FACTS: [string, string][] = [
-  ["Legal name", COMPANY.legalName],
-  ["Established", `April 11, ${COMPANY.founded}`],
-  ["Owner", COMPANY.owner],
-  ["Based", COMPANY.base],
+  ["Established", `August ${COMPANY.founded}`],
+  ["Owners", COMPANY.owners],
+  ["Based", COMPANY.baseShort],
   ["Service area", COMPANY.region],
-  ["Years building", String(yearsBuilding())],
 ]
 
 export default function About() {
@@ -31,8 +29,8 @@ export default function About() {
         <div className="px-6">
           <PageHead
             eyebrow="About"
-            title="A reputation is built. Slowly."
-            lead={`${COMPANY.legalName} has been building in British Columbia's interior since April ${COMPANY.founded}, owner-run by ${COMPANY.owner}.`}
+            title="A reputation is built"
+            lead={`${COMPANY.legalName} has been building in the Nicola Valley since ${COMPANY.founded}.`}
           />
         </div>
 
@@ -48,24 +46,18 @@ export default function About() {
           <div className="measure">
             <div data-reveal className="body-lg space-y-6">
               <p>
-                The work is residential: ground-up custom homes, additions that have to read as
-                though they were always there, and renovations that take a house apart and put it
-                back together better. Some of it sits on the lakeshore in the Okanagan with a wall
-                of glass facing the water. Some of it is a foundation in a field outside Merritt
-                with a ridge behind it. It gets built the same way either way.
+                As a general contractor, our work ranges from ground-up custom homes and thoughtful
+                renovations and additions to select small commercial projects. We take pride in every
+                project we build and understand that our reputation is earned through the quality of
+                our work. That’s why we hold ourselves and our trades to a high standard, stay
+                accountable throughout every stage of the project, and stand behind the workmanship
+                we deliver.
               </p>
               <p>
-                In a region this size there is no hiding behind a brand. Your last job is your next
-                lead, the trades talk to each other, and everybody knows who finishes and who does
-                not. That is the whole reason the standard is what it is — not because it is
-                written on a wall somewhere, but because it is the only thing that keeps the phone
-                ringing.
-              </p>
-              <p>
-                Practically, that means one point of contact from the first site walk through to the
-                deficiency list, trades who have worked together on enough jobs to know each other's
-                sequence, and the framing you will never see again getting the same attention as the
-                finish you look at every day.
+                We provide one point of contact throughout your project, from the initial
+                consultation and planning through to the final walk-through. We coordinate the
+                trades, scheduling, and details behind the scenes, keeping communication clear and
+                making the entire building process easier and more straightforward for you.
               </p>
             </div>
 

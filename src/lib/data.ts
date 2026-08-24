@@ -1,28 +1,20 @@
 /**
- * Site content. Every business fact here is sourced from Caleo Construction's
- * public listings (BBB profile, BC business directory, the Facebook page) —
- * nothing about the company is invented. Project entries describe what is
- * actually visible in each photograph; they are captions, not client names.
+ * Site content. Project entries describe what is actually visible in each
+ * photograph; they are captions, not client names.
  */
 
 export const COMPANY = {
   name: "Caleo Construction",
   legalName: "Caleo Construction Ltd.",
   tagline: "A Reputation Is Built.",
-  founded: 2013,
-  owner: "Ryan McKenzie",
-  phone: "(250) 378-1907",
-  phoneHref: "tel:+12503781907",
-  phoneAlt: "(604) 619-4171",
-  phoneAltHref: "tel:+16046194171",
+  founded: 2014,
+  owners: "Ryan and Morgan Mckenzie",
   email: "caleoconstruction@outlook.com",
-  region: "Nicola Valley & the Okanagan",
-  base: "Logan Lake, British Columbia",
+  region: "Nicola Valley and surrounding areas",
+  base: "Merritt, British Columbia",
+  baseShort: "Merritt, BC",
   facebook: "https://www.facebook.com/caleoconstruction",
 } as const
-
-/** Years in business, computed so the number never goes stale. */
-export const yearsBuilding = () => new Date().getFullYear() - COMPANY.founded
 
 export type Service = {
   n: string

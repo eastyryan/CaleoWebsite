@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom"
-import { COMPANY, yearsBuilding } from "../lib/data"
+import { COMPANY } from "../lib/data"
 
 const NAV: [string, string][] = [
   ["/about", "About"],
-  ["/services", "Services"],
   ["/projects", "Projects"],
   ["/contact", "Contact"],
 ]
@@ -34,10 +33,6 @@ export default function Footer() {
       </nav>
 
       <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] font-light tracking-[0.02em] text-body">
-        <a href={COMPANY.phoneHref} className="transition-colors hover:text-accent">
-          {COMPANY.phone}
-        </a>
-        <span aria-hidden="true" className="hidden h-3 w-px bg-line sm:block" />
         <a href={`mailto:${COMPANY.email}`} className="break-all transition-colors hover:text-accent">
           {COMPANY.email}
         </a>
@@ -46,8 +41,7 @@ export default function Footer() {
       </div>
 
       <p className="mt-10 text-[13px] font-light tracking-[0.02em] text-body/70">
-        © {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved. ·{" "}
-        {yearsBuilding()} years building.
+        © {new Date().getFullYear()} {COMPANY.legalName} All rights reserved.
       </p>
     </footer>
   )

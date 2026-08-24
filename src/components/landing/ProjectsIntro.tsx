@@ -11,13 +11,8 @@ export default function ProjectsIntro() {
           Our work
         </p>
         <h2 data-reveal className="h-display h-display-lg mt-6">
-          We take pride in the houses we have stood up
+          We take pride in our work
         </h2>
-        <p data-reveal className="body-lg mt-8">
-          Lakeshore custom homes through the Okanagan — cathedral glazing carried on exposed timber
-          trusses, cedar-clad soffits, polished concrete run wall to wall — and valley builds closer
-          to home, from the foundation pour through to the last piece of trim.
-        </p>
         <p data-reveal className="mt-9">
           <Link to="/projects" className="link-rule text-[15px]">
             See our latest projects

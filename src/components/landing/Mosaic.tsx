@@ -115,15 +115,6 @@ function Tile({
         loading={priority ? "eager" : "lazy"}
         className="plate absolute inset-x-0 top-[-9%] h-[118%] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
       />
-      {/* Caption rides in from the bottom edge on hover. */}
-      <div className="absolute inset-0 flex items-end bg-gradient-to-t from-deep/80 via-deep/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-        <div className="translate-y-3 p-7 transition-transform duration-500 group-hover:translate-y-0">
-          <p className="label text-[11px] text-accent">{p.kind}</p>
-          <p className="font-display mt-2 text-lg font-light tracking-[0.06em] text-white uppercase">
-            {p.title}
-          </p>
-        </div>
-      </div>
     </Link>
   )
 }

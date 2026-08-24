@@ -16,19 +16,20 @@ export default function Intro() {
           Since {COMPANY.founded}
         </p>
         <h2 data-reveal className="h-display h-display-lg mt-6">
-          Caleo Construction has built through the Nicola Valley and the Okanagan since{" "}
+          {COMPANY.legalName.toUpperCase()} HAS BEEN BUILDING IN THE NICOLA VALLEY SINCE{" "}
           {COMPANY.founded}
         </h2>
         <p data-reveal className="body-lg mt-8">
-          {COMPANY.legalName} is a residential general contractor based in {COMPANY.base}, owner-run
-          by {COMPANY.owner}. The work is ground-up custom homes, additions that have to read as
-          though they were always there, and renovations that take a house apart and put it back
-          together better.
+          Based in Merritt, British Columbia, {COMPANY.legalName} is an owner-run residential and
+          light commercial general contractor. We specialize in ground-up custom homes, thoughtful
+          additions designed to feel like they’ve always been part of the original home, and
+          renovations that transform a house into something better.
         </p>
         <p data-reveal className="body-lg mt-5">
-          In a region this size there is no hiding behind a brand. Your last job is your next lead,
-          the trades talk to each other, and everybody knows who finishes and who does not. That is
-          the whole reason the standard is what it is.
+          In a region like ours, reputation matters. Your last project becomes your next referral,
+          trades know one another, and word travels quickly. That’s why we take pride in doing
+          things properly—from the first conversation to the final detail—and delivering work we’re
+          proud to put our name on.
         </p>
         <p data-reveal className="mt-9">
           <Link to="/about" className="link-rule text-[15px]">

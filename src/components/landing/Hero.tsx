@@ -81,8 +81,8 @@ export default function Hero() {
             className="hero-rule mx-auto mt-8 block h-px w-20 origin-center bg-accent"
           />
           <p className="hero-sub mx-auto mt-8 max-w-lg text-[15px] leading-[1.7] font-light tracking-[0.02em] text-white/85">
-            Custom homes, additions, and renovations through {COMPANY.region}. Owner-run since{" "}
-            {COMPANY.founded}.
+            Custom homes, additions, and renovations throughout the Nicola Valley. Owner-run since{" "}
+            {COMPANY.founded}, with a focus on quality craftsmanship and lasting results.
           </p>
         </div>
       </div>
