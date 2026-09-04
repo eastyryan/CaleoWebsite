@@ -23,10 +23,10 @@ export default function Landing() {
       <main>
         <Hero />
         <Intro />
-        <Mosaic big="exterior-firepit" top="glass-gable" bottom="hearth-lake" />
+        <Mosaic big="dusk-elevation" top="white-island" bottom="oak-living" />
         <Services />
         <ProjectsIntro />
-        <Mosaic big="great-room" top="cedar-soffit" bottom="stair-shiplap" flip />
+        <Mosaic big="exterior-firepit" top="beam-kitchen" bottom="hearth-lake" flip />
         <ContactCTA />
       </main>
       <Footer />

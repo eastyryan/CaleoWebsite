@@ -55,7 +55,7 @@ export default function Hero() {
       <img
         ref={img}
         src="/assets/hero.webp"
-        alt="A finished double-height great room with polished concrete floors, exposed beams, and a wall of glass onto the lake"
+        alt="A finished custom home at dusk with warm interior light, stone pathway, and layered landscaping"
         fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover will-change-transform"
       />

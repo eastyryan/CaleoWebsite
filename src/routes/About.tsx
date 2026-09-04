@@ -36,8 +36,8 @@ export default function About() {
 
         <figure className="mt-20">
           <img
-            src="/assets/framing-valley.webp"
-            alt="Poured concrete foundation walls with the first interior stud walls being framed, looking out over green fields to a forested ridge"
+            src="/assets/front-drive.webp"
+            alt="The front elevation of a finished custom home with a paved driveway, stone pathway, and layered landscaping"
             className="h-[44vh] w-full object-cover sm:h-[64vh]"
           />
         </figure>
